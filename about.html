@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farm2Home — About Us</title>
+  
+  <style>
+    :root{
+      --accent:#2f9e44; /* green */
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a}
+
+    /* HERO */
+    .hero{position:relative;display:flex;align-items:center;justify-content:center;height:56vh;min-height:360px;overflow:hidden;
+    background-image: url("image/istockphoto-965148388-612x612.jpg");
+    background-size: cover;       /* image covers full div */
+    background-repeat: no-repeat;}
+    .hero video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;object-fit:cover;filter:brightness(0.55)}
+    .hero .overlay{position:relative;padding:40px;text-align:center;color:rgb(0, 0, 0);z-index:2;}
+  }
+    .hero h1{font-size:clamp(1.6rem,3.6vw,2.6rem);margin:0 0 8px}
+    .hero p{margin:0;font-size:1rem;opacity:0.95}
+    .hero .cta{display:inline-block;margin-top:14px;background:var(--accent);color:white;padding:10px 18px;border-radius:8px;text-decoration:none}
+
+    /* CONTENT LAYOUT */
+    .container{max-width:1100px;margin:32px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:1fr;gap:20px}
+    @media(min-width:820px){.grid{grid-template-columns:2fr 1fr}}
+
+    /* MISSION/WHY */
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 22px rgba(2,6,23,0.06)}
+    .card h2{margin:0 0 10px}
+    .features{display:flex;flex-wrap:wrap;gap:12px}
+    .feature{flex:1 1 160px;background:linear-gradient(180deg,rgba(47,158,68,0.06),rgba(47,158,68,0.02));padding:12px;border-radius:10px}
+
+    /* FARMER CARDS */
+    .farmers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+    .farmer{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);cursor:pointer}
+    .farmer img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+    .farmer .meta{flex:1}
+    .farmer .meta h3{margin:0;font-size:1rem}
+    .farmer .meta p{margin:4px 0 0;color:var(--muted);font-size:0.9rem}
+
+    /* MODAL */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,7,18,0.45);display:none;align-items:center;justify-content:center;z-index:40}
+    .modal{background:var(--card);width:92%;max-width:680px;border-radius:12px;padding:18px;box-shadow:0 20px 40px rgba(2,6,23,0.3)}
+    .modal header{display:flex;justify-content:space-between;align-items:center}
+    .close-btn{background:transparent;border:0;font-size:20px;cursor:pointer}
+
+    /* FOOTER CTA */
+    .footer-cta{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;margin-top:16px;background:linear-gradient(90deg,#fff,#f7fffb)}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <!-- HERO with uploaded video -->
+  <section class="hero">
+    <video autoplay muted loop playsinline src="/mnt/data/about us.mp4" aria-hidden="true"></video>
+    <div class="overlay">
+      <h1>Farm2Home — Fresh from the field to your door</h1>
+      <p>We connect local farmers directly with customers so everyone gets fair prices, fresher produce, and a stronger community.</p>
+      <a href="#farmers" class="cta">Meet our farmers</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+
+      <!-- Left column: mission + story -->
+      <section class="card">
+        <h2>Our mission</h2>
+        <p class="muted">To build a trustworthy supply chain where farmers get fair value and customers get traceable, high-quality produce.</p>
+
+        <div style="height:18px"></div>
+
+        <div class="features">
+          <div class="feature">
+            <strong>Direct sourcing</strong>
+            <div class="small">No middlemen — transparent pricing for farmers and customers.</div>
+          </div>
+          <div class="feature">
+            <strong>Sustainable practices</strong>
+            <div class="small">Promoting eco-friendly farming and seasonal buying.</div>
+          </div>
+          <div class="feature">
+            <strong>Freshness guaranteed</strong>
+            <div class="small">Faster deliveries so produce stays nutritive and tasty.</div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eef2f5" />
+
+        <h3>Our story</h3>
+        <p class="small">Farm2Home began as a small neighbourhood initiative: to help farmers get fair prices and to let city families buy fresher food. Over time we scaled while keeping the same promise — traceability, honesty, and community.</p>
+
+      </section>
+
+      <!-- Right column: Farmers list and contact -->
+      <aside>
+        <div class="card" id="farmers">
+          <h2>Meet some of our farmers</h2>
+          <p class="small muted">Click a farmer to view the details they shared after signing in.</p>
+
+          <div class="farmers" id="farmers-list">
+            <!-- Farmer items will be created by JS; example data is embedded below -->
+          </div>
+
+          <div class="footer-cta">
+            <div>
+              <strong>Want to become a seller?</strong>
+              <div class="small muted">Sign up and share your farm profile so customers know your produce.</div>
+            </div>
+            <a class="cta" href="http://127.0.0.1:5500/farmer.html">Register</a>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="card">
+          <h3>Contact</h3>
+          <p class="small">Email: <a href="mailto:hello@farm2home.example">hello@farm2home.example</a></p>
+          <p class="small">Phone: +91 98765 43210</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal for farmer details -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header>
+        <h3 id="modal-title">Farmer details</h3>
+        <button class="close-btn" id="closeModal" aria-label="Close">✕</button>
+      </header>
+      <div id="modal-body" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <script>
+    // SAMPLE farmer data — in a real site this comes from the server after farmer logs in.
+    const farmers = [
+      {id:1,name:'Ram Singh',location:'Aligarh, UP',crop:'Tomatoes, Spinach',img:'image/farmer 2.jpg',about:'Third-generation farmer. Uses organic compost and drip irrigation. Harvests weekly.'},
+      {id:2,name:'Sowmya R.',location:'Coimbatore, TN',crop:'Bananas, Coconut',img:'image/farmer 3.jpg',about:'Runs a family farm focusing on sustainable harvest and fair wages for workers.'},
+      {id:3,name:'Amit Kumar',location:'Patna, Bihar',crop:'Wheat, Mustard',img:'image/farmer1.jpg',about:'Large seasonal producer using precision sowing techniques.'}
+    ];
+
+    const listEl = document.getElementById('farmers-list');
+    const modal = document.getElementById('modal');
+    const modalBody = document.getElementById('modal-body');
+    const closeModal = document.getElementById('closeModal');
+
+    // create farmer cards
+    farmers.forEach(f => {
+      const el = document.createElement('button');
+      el.className = 'farmer card';
+      el.setAttribute('type','button');
+      el.innerHTML = `
+        <img src="${f.img}" onerror="this.style.opacity=0.6;this.src='https://via.placeholder.com/64'" alt="${f.name}">
+        <div class="meta">
+          <h3>${f.name}</h3>
+          <p>${f.location} · ${f.crop}</p>
+        </div>
+      `;
+      el.addEventListener('click',()=> openFarmer(f));
+      listEl.appendChild(el);
+    });
+
+    function openFarmer(f){
+      modalBody.innerHTML = `
+        <p><strong>Name:</strong> ${f.name}</p>
+        <p><strong>Location:</strong> ${f.location}</p>
+        <p><strong>Crops:</strong> ${f.crop}</p>
+        <p style="margin-top:8px">${f.about}</p>
+      `;
+      modal.style.display = 'flex';
+    }
+
+    closeModal.addEventListener('click', ()=> modal.style.display='none');
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.style.display='none'; });
+
+    // Accessibility: close on Esc
+    window.addEventListener('keydown',(e)=>{ if(e.key==='Escape') modal.style.display='none'; });
+
+    /* NOTES for integration:
+      - Replace the sample farmers array with data fetched from your backend when a farmer logs in.
+      - The video source currently points to: /mnt/data/about us.mp4 (the file you uploaded). If you move the file to another path, update the <video> src.
+      - Farmer images are pointed to /mnt/data/farmer1.jpg etc — replace or use real URLs.
+      - All styling is in-head for easy editing; move to an external CSS file when ready.
+    */
+  </script>
+
+</body>
+</html>

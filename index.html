@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm2Home - Connecting Farmers & Customers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🌾 Farm2Home</div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="farmer.html">Farmer</a>
+      <a href="customer.html">Customer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <!-- 🌐 Language Selector -->
+    <div class="language-selector">
+      <select id="languageDropdown" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="mr">मराठी</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- 🌾 Hero Section with background -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 id="heroTitle">Connecting Farmers and Customers Directly</h1>
+      <p id="heroText">Buy fresh farm products directly from local farmers — no middlemen!</p>
+      <a href="product.html" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>👨‍🌾 For Farmers</h3>
+      <p>Sell your produce directly to customers with fair pricing.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🛒 For Customers</h3>
+      <p>Get fresh, organic, and affordable farm products delivered to your home.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🌍 Sustainability</h3>
+      <p>Supporting eco-friendly agriculture and rural growth.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Farm2Home | Mini project</p>
+  </footer>
+
+  <script>
+    function changeLanguage() {
+      const lang = document.getElementById("languageDropdown").value;
+
+      const translations = {
+        hi: {
+          heroTitle: "किसानों और ग्राहकों को सीधे जोड़ना",
+          heroText: "बिना बिचौलियों के किसानों से सीधे ताज़ा उत्पाद खरीदें।",
+        },
+        ta: {
+          heroTitle: "விவசாயிகளையும் வாடிக்கையாளர்களையும் நேரடியாக இணைப்பது",
+          heroText: "மத்தியஸ்தர்கள் இன்றி உள்ளூர் விவசாயிகளிடமிருந்து புதிய பொருட்களை வாங்குங்கள்.",
+        },
+        te: {
+          heroTitle: "రైతులను మరియు కస్టమర్లను నేరుగా కలుపుతూ",
+          heroText: "మధ్యవర్తులు లేకుండా రైతుల నుండి నేరుగా తాజా ఉత్పత్తులు కొనండి.",
+        },
+        mr: {
+          heroTitle: "शेतकरी आणि ग्राहकांना थेट जोडणे",
+          heroText: "मध्यस्थांशिवाय थेट शेतकऱ्यांकडून ताजे उत्पादन खरेदी करा.",
+        },
+        en: {
+          heroTitle: "Connecting Farmers and Customers Directly",
+          heroText: "Buy fresh farm products directly from local farmers — no middlemen!",
+        }
+      };
+
+      document.getElementById("heroTitle").textContent = translations[lang].heroTitle;
+      document.getElementById("heroText").textContent = translations[lang].heroText;
+    }
+  </script>
+</body>
+</html>

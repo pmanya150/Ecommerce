@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer | Farm2Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🌾 Farm2Home</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="farmer.html" class="active">Farmer</a>
+      <a href="customer.html">Customer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="form-section">
+    <h1>Farmer Registration</h1>
+
+    <form onsubmit="return validateFarmerForm()">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="farmName" placeholder="Farm Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="tel" id="phone" placeholder="Mobile Number" pattern="[0-9]{10}" required />
+      <input type="text" id="location" placeholder="Location" required />
+
+      <label for="farmType">Type of Farming:</label>
+      <select id="farmType" required>
+        <option value="">--Select--</option>
+        <option value="Crop">Crop Farming</option>
+        <option value="Dairy">Dairy Farming</option>
+        <option value="Organic">Organic Farming</option>
+        <option value="Poultry">Poultry</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label for="idProof">Upload ID Proof (Aadhaar / PAN)</label>
+      <input type="file" id="idProof" accept=".jpg,.jpeg,.png,.pdf" required />
+
+      <label for="farmPhoto">Upload Farm Photo</label>
+      <input type="file" id="farmPhoto" accept=".jpg,.jpeg,.png" required />
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Farm2Home | </p>
+  </footer>
+
+  <script>
+    function validateFarmerForm() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const idProof = document.getElementById("idProof").value;
+      const farmPhoto = document.getElementById("farmPhoto").value;
+
+      if (phone.length !== 10) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return false;
+      }
+
+      if (!idProof || !farmPhoto) {
+        alert("Please upload all required documents.");
+        return false;
+      }
+
+      alert("✅ Farmer Registered Successfully!\nOur team will verify your details soon.");
+      return false; // prevent actual submission (frontend only)
+    }
+  </script>
+</body>
+</html>

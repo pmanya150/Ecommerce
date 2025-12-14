@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer | Farm2Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🌾 Farm2Home</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="farmer.html">Farmer</a>
+      <a href="customer.html" class="active">Customer</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="form-section">
+    <h1>Customer Sign Up</h1>
+    <form onsubmit="return validateCustomerForm()">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="address" placeholder="Full Address" required />
+
+      <label for="state">Select State:</label>
+      <select id="state" required onchange="loadCities()">
+        <option value="">--Select State--</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Tamil Nadu">Tamil Nadu</option>
+        <option value="Telangana">Telangana</option>
+        <option value="Punjab">Punjab</option>
+        <option value="Karnataka">Karnataka</option>
+        <option value="Gujarat">Gujarat</option>
+      </select>
+
+      <label for="city">Select City:</label>
+      <select id="city" required>
+        <option value="">--Select City--</option>
+      </select>
+
+      <input type="tel" id="phone" placeholder="Mobile Number" pattern="[0-9]{10}" required />
+
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Farm2Home | Designed by Manya Pandey</p>
+  </footer>
+
+  <script>
+    // Populate city dropdown dynamically based on selected state
+    function loadCities() {
+      const state = document.getElementById("state").value;
+      const citySelect = document.getElementById("city");
+      citySelect.innerHTML = '<option value="">--Select City--</option>';
+
+      const cities = {
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra"],
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik"],
+        "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai"],
+        "Telangana": ["Hyderabad", "Warangal", "Karimnagar"],
+        "Punjab": ["Amritsar", "Ludhiana", "Jalandhar"],
+        "Karnataka": ["Bengaluru", "Mysuru", "Hubli"],
+        "Gujarat": ["Ahmedabad", "Surat", "Rajkot", "Vadodara"]
+      };
+
+      if (cities[state]) {
+        cities[state].forEach(city => {
+          const option = document.createElement("option");
+          option.value = city;
+          option.textContent = city;
+          citySelect.appendChild(option);
+        });
+      }
+    }
+
+    // Validate and show message
+    function validateCustomerForm() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const state = document.getElementById("state").value;
+      const city = document.getElementById("city").value;
+
+      if (phone.length !== 10) {
+        alert("⚠️ Please enter a valid 10-digit mobile number.");
+        return false;
+      }
+
+      if (!state || !city) {
+        alert("⚠️ Please select both State and City.");
+        return false;
+      }
+
+      alert(`✅ Welcome ${name}!\nYou are successfully registered.\nWe’ll connect you with farmers from ${city}, ${state}.`);
+      return false; // Prevent actual submission (demo only)
+    }
+  </script>
+</body>
+</html>
